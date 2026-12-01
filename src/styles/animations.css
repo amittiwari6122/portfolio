@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.12);
+  }
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+@keyframes pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+@keyframes si-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes end-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.6);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes blob-radius {
+  0% {
+    border-radius: 46% 54% 42% 58% / 38% 44% 56% 62%;
+  }
+  50% {
+    border-radius: 58% 42% 52% 48% / 46% 58% 42% 54%;
+  }
+  100% {
+    border-radius: 42% 58% 60% 40% / 56% 40% 60% 44%;
+  }
+}
+
+/* ==========================================================================
+   Custom cursor (desktop only — component is not rendered on touch)
+   ========================================================================== */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cursor.is-visible {
+  opacity: 1;
+}
+.cursor-dot,
+.cursor-ring,
+.cursor-trail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.cursor-dot span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 0.35s var(--ease), opacity 0.3s;
+}
+.cursor-ring-inner {
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: transform 0.55s var(--ease), scale 0.25s var(--ease), background-color 0.4s, border-color 0.4s;
+}
+.cursor-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 90px;
+  translate: -50% -50%;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #050505;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s, transform 0.5s var(--ease);
+}
+.cursor-trail span {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: calc(0.5 - var(--t) * 0.1);
+  transform: scale(calc(1 - var(--t) * 0.15));
+  transition: transform 0.45s var(--ease), opacity 0.45s;
+}
+.cursor.is-down .cursor-ring-inner {
+  scale: 0.78;
+}
+
+/* button: ring swells, dot hides, trail compresses into the cursor */
+.cursor[data-state='button'] .cursor-ring-inner {
+  transform: scale(1.7);
+  background: var(--accent-a10);
+  border-color: var(--accent);
+}
+.cursor[data-state='button'] .cursor-dot span,
+.cursor[data-state='button'] .cursor-trail span {
+  transform: scale(0);
+  opacity: 0;
+}
+
+/* project: solid accent disc with label, trail spreads out */
+.cursor[data-state='project'] .cursor-ring-inner {
+  transform: scale(2.9);
+  background: var(--accent);
+  border-color: transparent;
+}
+.cursor[data-state='project'] .cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+.cursor[data-state='project'] .cursor-dot span {
+  transform: scale(0);
+}
+.cursor[data-state='project'] .cursor-trail span {
+  transform: scale(1.8);
+  opacity: 0.35;
+}
+
+/* image: larger lens that inverts what's beneath */
+.cursor[data-state='image'] .cursor-ring-inner {
+  transform: scale(2.3);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: transparent;
+  mix-blend-mode: difference;
+  box-shadow: 0 0 40px var(--accent-a40);
+}
+.cursor[data-state='image'] .cursor-dot span {
+  transform: scale(0);
+}
+
+/* ==========================================================================
+   Micro-interactions
+   ========================================================================== */
+
+/* Arrows slide through on hover */
+.mbtn-arrow {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.2em;
+  height: 1.2em;
+  overflow: hidden;
+}
+.mbtn-arrow > * {
+  grid-area: 1 / 1;
+  transition: transform 0.55s var(--ease);
+}
+.mbtn-arrow--right .mbtn-arrow-b {
+  transform: translateX(-140%);
+}
+.mbtn:hover .mbtn-arrow--right .mbtn-arrow-a {
+  transform: translateX(140%);
+}
+.mbtn-arrow--up-right .mbtn-arrow-b {
+  transform: translate(-140%, 140%);
+}
+.mbtn:hover .mbtn-arrow--up-right .mbtn-arrow-a {
+  transform: translate(140%, -140%);
+}
+.mbtn-arrow--down .mbtn-arrow-b {
+  transform: translateY(-140%);
+}
+.mbtn:hover .mbtn-arrow--down .mbtn-arrow-a {
+  transform: translateY(140%);
+}
+.mbtn-arrow--up .mbtn-arrow-b {
+  transform: translateY(140%);
+}
+.mbtn:hover .mbtn-arrow--up .mbtn-arrow-a {
+  transform: translateY(-140%);
+}
+.mbtn:hover .mbtn-arrow-b {
+  transform: none !important;
+}
+
+/* Logo: letters swap, full name wipes in */
+.nav-logo:hover .nav-logo-mark {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-a40);
+}
+.nav-logo:hover .nav-logo-mark span:first-child {
+  transform: translateX(0.66em);
+}
+.nav-logo:hover .nav-logo-mark span:last-child {
+  transform: translateX(-0.7em);
+}
+.nav-logo:hover .nav-logo-full,
+.nav-logo:focus-visible .nav-logo-full {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Section numbers drift when the heading is hovered */
+.sh:hover .sh-number-inner {
+  translate: -2% 4%;
+  -webkit-text-stroke-color: hsl(var(--ah) 100% 72% / 0.22);
+}
+
+/* ==========================================================================
+   Reduced motion: keep everything visible, remove ambient motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grid-transition {
+    display: none;
+  }
+  .contact-glow {
+    opacity: 0.6;
+  }
+}
